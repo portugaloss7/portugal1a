@@ -1,0 +1,12 @@
+name: DyskPlugin
+version: '1.0'
+main: pl.dysk.DyskPlugin
+api-version: '26.2'
+commands:
+  dysk:
+    description: Daje dysk lub fragment
+    usage: /dysk <wiatr|pieklo|mroz|wschod|dysk|rozrzuc> [gracz]
+    permission: dysk.give
+permissions:
+  dysk.give:
+    default: op
