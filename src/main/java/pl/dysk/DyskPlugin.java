@@ -73,6 +73,7 @@ public class DyskPlugin extends JavaPlugin implements Listener {
         meta.getPersistentDataContainer().set(typKey, PersistentDataType.STRING, typ);
         meta.setEnchantmentGlintOverride(typ.equals("DYSK"));
         meta.setMaxStackSize(1);
+        meta.setItemModel(new NamespacedKey(this, typ.toLowerCase(Locale.ROOT)));
         it.setItemMeta(meta);
         return it;
     }
@@ -212,7 +213,7 @@ public class DyskPlugin extends JavaPlugin implements Listener {
         Location start = p.getEyeLocation();
         Vector krok = start.getDirection().multiply(2);
         ItemDisplay d = start.getWorld().spawn(start, ItemDisplay.class, x -> {
-            x.setItemStack(new ItemStack(Material.NETHER_STAR));
+            x.setItemStack(dysk());
             x.setBillboard(Display.Billboard.CENTER);
             x.setPersistent(false);
         });
